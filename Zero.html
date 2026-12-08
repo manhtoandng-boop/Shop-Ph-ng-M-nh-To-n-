@@ -1,71 +1,62 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="SHOP ZERO - Cửa hàng sản phẩm và phụ kiện." />
-    <title>SHOP ZERO</title>
-    <link rel="stylesheet" href="WomenProduct.css" />
+    <title>ZËR·O - Sản phẩm bán chạy</title>
+    <link rel="stylesheet" href="Zero.css" />
 </head>
 
 <body>
-    <div class="page-wrapper">
-        <div class="showcase-box">
-            <header class="showcase-header">
-                <div class="title-block">
-                    <h2>SHOP ZERO</h2>
-                    <div class="title-underline"></div>
-                </div>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="#" class="logo">ZËR·O</a>
 
-                <nav class="category-nav">
-                    <button class="cat-btn active">All</button>
-                    <button class="cat-btn">Clothings</button>
-                    <button class="cat-btn">Bags</button>
-                    <button class="cat-btn">Shoes</button>
-                    <button class="cat-btn">Watches</button>
-                    <button class="cat-btn">Googles</button>
-                </nav>
+            <nav class="main-nav">
+                <a href="#" class="active">TRANG CHỦ</a>
+                <a href="#">DESIGN</a>
+                <a href="#">VÁY</a>
+                <a href="#">ÁO</a>
+                <a href="#">QUẦN</a>
+                <a href="#">ABOUT</a>
+            </nav>
 
-                <button class="cart-trigger" id="openCartBtn">
-                    Cart (<span id="cartCount">0</span>)
+            <div class="header-actions">
+                <span class="action-icon" title="Tài khoản">👤</span>
+                <button type="button" class="action-icon cart-trigger" id="openCartBtn" title="Giỏ hàng">
+                    🛒 <span id="cartCount">0</span>
                 </button>
-            </header>
-
-            <main class="showcase-body">
-                <section class="products-grid" id="productsGrid"></section>
-
-                <aside class="promo-banner">
-                    <img src="image/Cung-dien-trang-phuc.webp" alt="Shop Zero Banner" />
-                    <div class="banner-overlay"></div>
-                    <div class="banner-content">
-                        <h3>Shop Zero</h3>
-                        <button class="btn-red" id="viewAllBtn">VIEW ALL</button>
-                    </div>
-                </aside>
-            </main>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search.." />
+                    <button type="button" id="searchBtn" aria-label="Tìm kiếm">🔍</button>
+                </div>
+            </div>
         </div>
+    </header>
 
-        <footer class="footer-credit">IT TEAM</footer>
-    </div>
+    <main class="container">
+        <h1 class="section-title">Sản phẩm bán chạy</h1>
+        <section class="bestseller-grid" id="productsGrid"></section>
+    </main>
 
     <div class="modal-backdrop" id="cartModal">
         <div class="modal-box">
             <div class="modal-header">
-                <h3>Shopping Cart</h3>
-                <button class="close-btn" id="closeCartBtn">&times;</button>
+                <h3>Giỏ hàng</h3>
+                <button type="button" class="close-btn" id="closeCartBtn">&times;</button>
             </div>
             <div class="modal-body" id="cartItemsContainer"></div>
             <div class="modal-footer">
                 <div class="total-row">
-                    <span>Total:</span>
-                    <strong id="cartTotal">€0.00</strong>
+                    <span>Tổng cộng:</span>
+                    <strong id="cartTotal">0₫</strong>
                 </div>
-                <button class="btn-red full-width" id="checkoutBtn">Checkout</button>
+                <button type="button" class="checkout-btn" id="checkoutBtn">Thanh toán</button>
             </div>
         </div>
     </div>
 
     <div class="toast" id="toast"></div>
-    <script src="ShopZero.js"></script>
+    <script src="Zero.js"></script>
 </body>
 </html>
