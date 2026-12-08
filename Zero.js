@@ -1,116 +1,67 @@
 const products = [
   {
     id: 1,
-    name: "Áo dài thêu họa tiết",
-    price: 122000,
-    category: "ao",
-    image:
-      "image/OIP.webp",
+    name: "Zero Bags",
+    price: 100.0,
+    oldPrice: 50.0,
+    image: "image/f902a1c985fa997285cfd97b853770f9.jpg",
   },
   {
     id: 2,
-    name: "Áo dài truyền thống",
-    price: 400000,
-    category: "ao",
-    image:
-      "image/ao-dai-truyen-thong__5__e64b55aaaae748b89b7c158d8d13669c.webp",
-  },
-  {
-    id: 3,
-    name: "Áo dài",
-    price: 350000,
-    category: "vay",
-    image:
-      "image/OIP (1).webp",
-  },
-  {
-    id: 4,
-    name: "Áo dài hiện đại",
-    price: 564000,
-    category: "design",
-    image:
-      "image/mau-ao-dai-cach-tan-dep-nhat-hien-nay.jpg",
+    name: "Zero Glasses",
+    price: 25.0,
+    oldPrice: null,
+    image: "image/35fb828825c3e48c5ed38601701561ba.jpg",
   },
 ];
 
-let activeCategory = "all";
-let searchQuery = "";
+let showAll = false;
 let cart = [];
 
-const productGrid = document.getElementById("productGrid");
-const filterStatus = document.getElementById("filterStatus");
-const mainNav = document.getElementById("mainNav");
-const searchInput = document.getElementById("searchInput");
-const searchBtn = document.getElementById("searchBtn");
-const cartBadge = document.getElementById("cartBadge");
-const drawerCount = document.getElementById("drawerCount");
-const cartBackdrop = document.getElementById("cartBackdrop");
+const productsGrid = document.getElementById("productsGrid");
+const viewAllBtn = document.getElementById("viewAllBtn");
+const cartCountEl = document.getElementById("cartCount");
+const cartModal = document.getElementById("cartModal");
 const openCartBtn = document.getElementById("openCartBtn");
 const closeCartBtn = document.getElementById("closeCartBtn");
-const cartItemsEl = document.getElementById("cartItems");
-const cartSubtotalEl = document.getElementById("cartSubtotal");
+const cartItemsContainer = document.getElementById("cartItemsContainer");
+const cartTotalEl = document.getElementById("cartTotal");
 const checkoutBtn = document.getElementById("checkoutBtn");
-const accountBtn = document.getElementById("accountBtn");
 const toastEl = document.getElementById("toast");
 
-function formatVND(amount) {
-  return `${amount}₫`;
-}
+const formatEuro = (amount) => `€${amount.toFixed(2)}`;
 
 function showToast(message) {
   toastEl.textContent = message;
   toastEl.classList.add("show");
   clearTimeout(showToast.timer);
-  showToast.timer = setTimeout(() => {
-    toastEl.classList.remove("show");
-  }, 2000);
+  showToast.timer = setTimeout(() => toastEl.classList.remove("show"), 2200);
 }
 
 function renderProducts() {
-  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const list = showAll ? products : products.slice(0, 1);
 
-  const filtered = products.filter((item) => {
-    const matchesCategory =
-      activeCategory === "all" ||
-      activeCategory === "about" ||
-      item.category === activeCategory;
-    const matchesSearch =
-      !normalizedQuery || item.name.toLowerCase().includes(normalizedQuery);
-    return matchesCategory && matchesSearch;
-  });
-
-  if (activeCategory === "about") {
-    filterStatus.textContent = "ZËR·O — Bộ sưu tập áo dài & thời trang Việt";
-  } else if (normalizedQuery || activeCategory !== "all") {
-    filterStatus.textContent = `Hiển thị ${filtered.length} sản phẩm`;
-  } else {
-    filterStatus.textContent = "";
-  }
-
-  if (filtered.length === 0) {
-    productGrid.innerHTML = `<div class="empty-state">Không tìm thấy sản phẩm phù hợp.</div>`;
-    return;
-  }
-
-  productGrid.innerHTML = filtered
+  productsGrid.innerHTML = list
     .map(
       (product) => `
       <article class="product-card">
-        <div class="product-thumb">
+        <div class="product-img-wrap">
           <img src="${product.image}" alt="${product.name}" />
         </div>
-        <h2 class="product-title">${product.name}</h2>
-        <div class="product-price">${formatVND(product.price)}</div>
-        <button
-          type="button"
-          class="add-cart-box"
-          onclick="addToCart(${product.id})"
-          aria-label="Thêm ${product.name} vào giỏ hàng"
-        >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2zM7.2 14.8l.09-.17L8.1 13h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A.996.996 0 0020 4H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.44C4.52 15.37 5.48 17 7 17h12v-2H7.42c-.14 0-.25-.11-.22-.2z"/>
-          </svg>
-        </button>
+        <h3 class="product-name">${product.name}</h3>
+        <div class="price-row">
+          <div class="prices">
+            <span class="current-price">${formatEuro(product.price)}</span>
+            ${
+              product.oldPrice
+                ? `<span class="old-price">${formatEuro(product.oldPrice)}</span>`
+                : ""
+            }
+          </div>
+          <button class="btn-red" onclick="addToCart(${product.id})">
+            ADD TO CART
+          </button>
+        </div>
       </article>
     `
     )
@@ -118,120 +69,73 @@ function renderProducts() {
 }
 
 function addToCart(productId) {
-  const product = products.find((p) => p.id === productId);
-  if (!product) return;
-
-  const existing = cart.find((item) => item.id === productId);
-  if (existing) {
-    existing.qty += 1;
-  } else {
-    cart.push({ ...product, qty: 1 });
-  }
-
-  updateCartUI();
-  showToast(`Đã thêm "${product.name}" vào giỏ hàng`);
-}
-
-function changeQty(productId, delta) {
-  const item = cart.find((c) => c.id === productId);
+  const item = products.find((p) => p.id === productId);
   if (!item) return;
 
-  item.qty += delta;
-  if (item.qty <= 0) {
-    cart = cart.filter((c) => c.id !== productId);
-  }
+  const existing = cart.find((c) => c.id === productId);
+  existing ? (existing.qty += 1) : cart.push({ ...item, qty: 1 });
+
   updateCartUI();
+  showToast(`Added "${item.name}" to cart`);
 }
 
-function removeItem(productId) {
+function removeFromCart(productId) {
   cart = cart.filter((c) => c.id !== productId);
   updateCartUI();
 }
 
 function updateCartUI() {
   const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-  const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
-  cartBadge.textContent = totalQty;
-  drawerCount.textContent = totalQty;
-  cartSubtotalEl.textContent = formatVND(subtotal);
+  cartCountEl.textContent = totalQty;
+  cartTotalEl.textContent = formatEuro(totalPrice);
 
   if (cart.length === 0) {
-    cartItemsEl.innerHTML = `<p style="color:#777;font-size:13px;">Giỏ hàng đang trống.</p>`;
+    cartItemsContainer.innerHTML = "<p>Your cart is empty.</p>";
     return;
   }
 
-  cartItemsEl.innerHTML = cart
+  cartItemsContainer.innerHTML = cart
     .map(
       (item) => `
-      <div class="cart-row">
+      <div class="cart-item">
         <div>
-          <div><strong>${item.name}</strong></div>
-          <div style="color:#666;margin-top:2px;">${formatVND(item.price)}</div>
-          <div class="qty-controls">
-            <button type="button" class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
-            <span>${item.qty}</span>
-            <button type="button" class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
-          </div>
+          <strong>${item.name}</strong> x${item.qty}
+          <div>${formatEuro(item.price * item.qty)}</div>
         </div>
-        <button type="button" class="remove-btn" onclick="removeItem(${item.id})">Xóa</button>
+        <button class="remove-item" onclick="removeFromCart(${item.id})">Remove</button>
       </div>
     `
     )
     .join("");
 }
 
-mainNav.addEventListener("click", (e) => {
-  const link = e.target.closest(".nav-link");
-  if (!link) return;
-  e.preventDefault();
-
-  document
-    .querySelectorAll(".nav-link")
-    .forEach((el) => el.classList.remove("active"));
-  link.classList.add("active");
-
-  activeCategory = link.dataset.category;
-  renderProducts();
-});
-
-searchInput.addEventListener("input", (e) => {
-  searchQuery = e.target.value;
-  renderProducts();
-});
-
-searchBtn.addEventListener("click", () => {
+viewAllBtn.addEventListener("click", () => {
+  showAll = !showAll;
+  viewAllBtn.textContent = showAll ? "SHOW LESS" : "VIEW ALL";
   renderProducts();
 });
 
 openCartBtn.addEventListener("click", () => {
   updateCartUI();
-  cartBackdrop.classList.add("open");
+  cartModal.classList.add("open");
 });
 
-closeCartBtn.addEventListener("click", () => {
-  cartBackdrop.classList.remove("open");
-});
-
-cartBackdrop.addEventListener("click", (e) => {
-  if (e.target === cartBackdrop) {
-    cartBackdrop.classList.remove("open");
-  }
+closeCartBtn.addEventListener("click", () => cartModal.classList.remove("open"));
+cartModal.addEventListener("click", (e) => {
+  if (e.target === cartModal) cartModal.classList.remove("open");
 });
 
 checkoutBtn.addEventListener("click", () => {
   if (cart.length === 0) {
-    showToast("Giỏ hàng đang trống!");
+    showToast("Cart is empty!");
     return;
   }
   cart = [];
   updateCartUI();
-  cartBackdrop.classList.remove("open");
-  showToast("Đặt hàng thành công!");
-});
-
-accountBtn.addEventListener("click", () => {
-  showToast("Tài khoản khách: ZËR·O Member");
+  cartModal.classList.remove("open");
+  showToast("Order placed successfully!");
 });
 
 renderProducts();

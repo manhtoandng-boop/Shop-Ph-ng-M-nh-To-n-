@@ -11,34 +11,31 @@
 <body>
     <div class="page-wrapper">
         <div class="showcase-box">
-
             <header class="showcase-header">
                 <div class="title-block">
                     <h2>WOMEN'S PRODUCT</h2>
                     <div class="title-underline"></div>
                 </div>
 
-                <nav class="category-nav" id="categoryNav">
-                    <button class="cat-btn active" data-category="All">All</button>
-                    <button class="cat-btn" data-category="Clothings">Clothings</button>
-                    <button class="cat-btn" data-category="Shoes">Shoes</button>
-                    <button class="cat-btn" data-category="Bags">Bags</button>
-                    <button class="cat-btn" data-category="Watches">Watches</button>
-                    <button class="cat-btn" data-category="Googles">Googles</button>
-                    <button class="cart-trigger" id="openCartBtn">
-                        Cart (<span id="cartCount">0</span>)
-                    </button>
+                <nav class="category-nav">
+                    <button class="cat-btn active">All</button>
+                    <button class="cat-btn">Clothings</button>
+                    <button class="cat-btn">Bags</button>
+                    <button class="cat-btn">Shoes</button>
+                    <button class="cat-btn">Watches</button>
+                    <button class="cat-btn">Googles</button>
                 </nav>
+
+                <button class="cart-trigger" id="openCartBtn">
+                    Cart (<span id="cartCount">0</span>)
+                </button>
             </header>
 
             <main class="showcase-body">
                 <section class="products-grid" id="productsGrid"></section>
 
                 <aside class="promo-banner">
-                    <img
-                        src="image/Cung-dien-trang-phuc.webp"
-                        alt="For Women Banner"
-                    />
+                    <img src="image/Cung-dien-trang-phuc.webp" alt="For Women Banner" />
                     <div class="banner-overlay"></div>
                     <div class="banner-content">
                         <h3>For Women</h3>
@@ -61,7 +58,7 @@
             <div class="modal-footer">
                 <div class="total-row">
                     <span>Total:</span>
-                    <strong id="cartTotal">$0.00</strong>
+                    <strong id="cartTotal">€0.00</strong>
                 </div>
                 <button class="btn-red full-width" id="checkoutBtn">Checkout</button>
             </div>
@@ -69,7 +66,6 @@
     </div>
 
     <div class="toast" id="toast"></div>
-
     <script src="WomenProduct.js"></script>
 </body>
 </html>
