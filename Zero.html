@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZËR.O - Sản phẩm bán chạy</title>
+  <link rel="stylesheet" href="Zero.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" id="logoBtn">
+        ZËR<span class="logo-dot">·</span>O
+      </a>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="#top" class="nav-link active" data-category="all">TRANG CHỦ</a>
+        <a href="#products" class="nav-link" data-category="design">DESIGN</a>
+        <a href="#products" class="nav-link" data-category="vay">VÁY</a>
+        <a href="#products" class="nav-link" data-category="ao">ÁO</a>
+        <a href="#products" class="nav-link" data-category="quan">QUẦN</a>
+        <a href="#about" class="nav-link" data-category="about">ABOUT</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="accountBtn" title="Tài khoản">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn cart-btn" id="openCartBtn" title="Giỏ hàng">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2zM7.2 14.8l.09-.17L8.1 13h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A.996.996 0 0020 4H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.44C4.52 15.37 5.48 17 7 17h12v-2H7.42c-.14 0-.25-.11-.22-.2z"/>
+          </svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+
+        <div class="search-box">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search..."
+            aria-label="Tìm kiếm sản phẩm"
+          />
+          <button type="button" id="searchBtn" aria-label="Tìm kiếm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="16.65" y1="16.65" x2="21" y2="21"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container main-content" id="products">
+    <div class="section-top">
+      <h1 class="section-heading">Sản phẩm bán chạy</h1>
+      <span class="filter-status" id="filterStatus"></span>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop">
+    <aside class="cart-drawer" aria-label="Giỏ hàng">
+      <div class="drawer-header">
+        <h2>Giỏ hàng (<span id="drawerCount">0</span>)</h2>
+        <button type="button" class="close-drawer" id="closeCartBtn">&times;</button>
+      </div>
+      <div class="drawer-body" id="cartItems"></div>
+      <div class="drawer-footer">
+        <div class="total-line">
+          <span>Tạm tính:</span>
+          <strong id="cartSubtotal">0₫</strong>
+        </div>
+        <button type="button" class="checkout-btn" id="checkoutBtn">Thanh toán</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="Zero.js"></script>
+</body>
+</html>
